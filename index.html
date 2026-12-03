@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0A0A0C">
+    <meta name="description" content="Šimonova narozeninová mise: proleť přes 21 překážek a odemkni svůj dárek.">
+    <title>Šimonova 21. mise</title>
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="page-header">
+        <p class="eyebrow">NAROZENINOVÁ MISE</p>
+        <h1>Šimonova <span>21.</span> mise</h1>
+      </header>
+
+      <section class="game-card" aria-label="Narozeninová hra">
+        <div class="game-hud" aria-live="polite">
+          <div class="hud-copy">
+            <span class="hud-label">Cesta do Roxy:</span>
+            <span class="hud-score" id="score-label">0 / 21</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Postup do Roxy"
+            aria-valuemin="0"
+            aria-valuemax="21"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas" aria-label="Hra. Klepnutím nebo stisknutím mezerníku vyskočíš."></canvas>
+          <div class="screen-layer" id="screen-layer">
+            <section class="screen-panel start-panel" data-screen="start">
+              <p class="panel-kicker">ÚROVEŇ 21 · PRAHA</p>
+              <h2>Šimonova 21. mise</h2>
+              <p>Proleť přes 21 překážek a odemkni svůj dárek.</p>
+              <button class="primary-button" id="start-button" type="button">Hrát</button>
+              <span class="control-hint">Klepni, klikni nebo stiskni mezerník</span>
+            </section>
+
+            <section class="screen-panel result-panel" data-screen="gameover" hidden>
+              <p class="panel-kicker">MISE PŘERUŠENA</p>
+              <h2>Ještě jeden pokus?</h2>
+              <p class="result-score">Tvoje cesta: <strong id="final-score">0</strong> / 21</p>
+              <p class="best-score">Nejlepší výsledek: <strong id="best-score">0</strong></p>
+              <button class="primary-button" id="restart-button" type="button">Zkusit znovu</button>
+            </section>
+
+            <section class="screen-panel victory-panel" data-screen="victory" hidden>
+              <p class="panel-kicker">MISE SPLNĚNA</p>
+              <h2>Všechno nejlepší k 21. narozeninám, Šimone!</h2>
+              <p>Roxy už čeká. Tvůj dárek je připravený.</p>
+              <button class="primary-button pulse-button" id="gift-button" type="button">Rozbalit dárek</button>
+            </section>
+
+            <section class="screen-panel gift-panel" data-screen="gift" hidden>
+              <article class="ticket-card">
+                <img
+                  class="ticket-poster"
+                  src="assets/poster.jpg"
+                  alt="Plakát akce DANZ HUN – BIZI TOUR 2027 PRAHA"
+                >
+                <div class="ticket-details">
+                  <p class="panel-kicker">TVŮJ NAROZENINOVÝ DÁREK</p>
+                  <h2>Vstupenka do Roxy</h2>
+                  <dl>
+                    <div><dt>Akce</dt><dd>DANZ HUN – BIZI TOUR 2027 PRAHA</dd></div>
+                    <div><dt>Kdy</dt><dd>Pátek 23. 4. 2027 · 19:00 – 00:00</dd></div>
+                    <div><dt>Kde</dt><dd>ROXY, Praha</dd></div>
+                    <div><dt>Vstupenky</dt><dd>2× lístek</dd></div>
+                  </dl>
+                  <button class="calendar-button" id="calendar-button" type="button">Uložit do kalendáře</button>
+                  <p class="calendar-status" id="calendar-status" aria-live="polite"></p>
+                </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+      <p class="page-note">Připrav se na odlet <span aria-hidden="true">✦</span></p>
+    </main>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  </body>
+</html>
