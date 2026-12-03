@@ -14,7 +14,7 @@
   const progressFill = document.querySelector("#progress-fill");
   const finalScoreLabel = document.querySelector("#final-score");
   const bestScoreLabel = document.querySelector("#best-score");
-  const calendarStatus = document.querySelector("#calendar-status");
+  const calendarLink = document.querySelector("#calendar-button");
   const confettiLayer = document.querySelector("#confetti-layer");
 
   const playerImage = new Image();
@@ -242,54 +242,16 @@
     celebrate(["#FFE600", "#FFD447", "#FFF4A3", "#C99B00"]);
   }
 
-  function escapeCalendarText(value) {
-    return value
-      .replace(/\\/g, "\\\\")
-      .replace(/\r?\n/g, "\\n")
-      .replace(/,/g, "\\,")
-      .replace(/;/g, "\\;");
-  }
-
-  function downloadCalendarEvent() {
-    let downloadUrl;
-    try {
-      const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const event = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Simonova 21 mise//CZ",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        `UID:simonova-21-${Date.now()}@local`,
-        `DTSTAMP:${timestamp}`,
-        "DTSTART:20270423T170000Z",
-        "DTEND:20270423T220000Z",
-        `SUMMARY:${escapeCalendarText("DANZ HUN – BIZI TOUR 2027 PRAHA")}`,
-        `LOCATION:${escapeCalendarText("ROXY, Praha")}`,
-        `DESCRIPTION:${escapeCalendarText("Koncert v ROXY Praha. 2 vstupenky.")}`,
-        "END:VEVENT",
-        "END:VCALENDAR",
-        ""
-      ].join("\r\n");
-      const blob = new Blob([event], { type: "text/calendar;charset=utf-8" });
-      downloadUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = downloadUrl;
-      link.download = "danz-hun-bizi-tour-2027-praha.ics";
-      link.hidden = true;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      calendarStatus.textContent = "Stahování události do kalendáře bylo zahájeno.";
-    } catch (error) {
-      console.error("Soubor kalendáře se nepodařilo vytvořit.", error);
-      calendarStatus.textContent = "Soubor se nepodařilo vytvořit. Zkus to prosím znovu.";
-    } finally {
-      if (downloadUrl) {
-        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
-      }
-    }
+  function getGoogleCalendarUrl() {
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: "DANZ HUN – BIZI TOUR 2027 PRAHA",
+      dates: "20270423T190000/20270424T000000",
+      ctz: "Europe/Prague",
+      details: "Koncert v ROXY Praha. 2 vstupenky.",
+      location: "ROXY, Praha"
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
   }
 
   function celebrate(colors) {
@@ -576,7 +538,6 @@
   document.querySelector("#start-button").addEventListener("click", startGame);
   document.querySelector("#restart-button").addEventListener("click", startGame);
   document.querySelector("#gift-button").addEventListener("click", revealGift);
-  document.querySelector("#calendar-button").addEventListener("click", downloadCalendarEvent);
   canvas.addEventListener("pointerdown", handleCanvasPointer, { passive: false });
   window.addEventListener("keydown", (event) => {
     if (event.code !== "Space" && event.code !== "ArrowUp") return;
@@ -593,6 +554,7 @@
   if (window.visualViewport) window.visualViewport.addEventListener("resize", resizeCanvas);
 
   resizeCanvas();
+  calendarLink.href = getGoogleCalendarUrl();
   bestScoreLabel.textContent = String(game.best);
   updateHud();
   game.animationId = requestAnimationFrame(gameLoop);

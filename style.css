@@ -343,11 +343,13 @@ button {
 }
 
 .calendar-button {
-  display: block;
+  display: flex;
   width: 100%;
   min-height: 52px;
   margin-top: 14px;
   padding: 11px 14px;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgba(255, 230, 0, 0.58);
   border-radius: 10px;
   background: rgba(255, 230, 0, 0.08);
@@ -355,6 +357,8 @@ button {
   cursor: pointer;
   font-size: 0.87rem;
   font-weight: 800;
+  text-align: center;
+  text-decoration: none;
   touch-action: manipulation;
 }
 
@@ -373,10 +377,6 @@ button {
   font-size: 0.72rem;
   line-height: 1.4;
   text-align: center;
-}
-
-.calendar-status:empty {
-  display: none;
 }
 
 .page-note {
